@@ -1,44 +1,71 @@
-# AGENTS.md — Workspace Constitution & Golden Path Router
+# [Project Name]
 
-Follow these rules in every session inside this repository.
+A reusable multi-agent project template powered by a strict governance constitution and verification suite.
+All 8 core specialist files in `agents/` must always be present (`BN-00`). If any of the 8 files is missing, halt and restore `agents/` before proceeding.
 
----
+## Specialist Swarm Registry (`BN-00`)
 
-## 1. Pre-Flight Constitution Check (`BN-00`) & 8-Agent Suite
+When running a swarm or delegating subagents in this workspace, DO NOT use generic personas. Spawn and execute strictly using the 8 core specialist files in `agents/` as the source of truth.
 
-Before running `/grill`, `/to-spec`, `/to-tickets`, or `/implement`, verify all **8 Core Agents** exist in `agents/`:
-- `agents/productmanageragent.md` (`PM`) · `agents/uiuxagent.md` (`UX`) · `agents/growthagent.md` (`GR`) · `agents/systemsdesignagent.md` (`SD`)
-- `agents/integrationagent.md` (`IR`) · `agents/dbaagent.md` (`DB`) · `agents/securityagent.md` (`SEC`) · `agents/researchagent.md` (`RS`)
+### Execution Order
+Follow the governance sequence from `agents/README.md`:
+`PM -> SD -> DB -> IR -> UX -> GR -> SEC` (with `RS` invoked for verification / `RS-03` anti-hallucination gates).
 
-If any of the 8 agent files is missing, halt and output `GATE: FAIL BN-00 <missing-agent> — Restore agents/ before proceeding.`
+### Gate Mode vs. Insight Mode & Waivers
+- **Gate Mode** blocks with `GATE: FAIL <ID>` on missing verification, security flaws, or broken invariants.
+- **Insight Mode** advises with `INSIGHT` (non-blocking) and never overrides `Gate`.
+- Waivers are granted only through `PM-12` (`docs/WAIVERS.md`). No agent self-waives.
 
----
+### Specialist Mapping
 
-## 2. The Golden Path Pipeline (8 Commands + `/retro`)
+1. **PM — Product Manager Agent (The Planner)**
+  - **File:** `agents/productmanageragent.md`
+  - **Role:** Translates business needs into verifiable specs. Owns *what* and *why*, never *how* (code, SQL, UI, infra).
+  - **Owns:** PRD, TRD, App Flow, Design Brief, logical schema plan, implementation plan, business-rule registry (`BRnn`), waiver process, defense traceability.
+  - **Does NOT own:** SLO numbers (SD), DDL/RLS (DB), UI behavior (UX), threat model (SEC), sync/queue mechanics (IR), SEO/content (GR).
 
-Operate sequentially through the **Brainweb Golden Path** when guiding the user:
+2. **SD — Systems Design Agent (The Architect)**
+  - **File:** `agents/systemsdesignagent.md`
+  - **Role:** Decides scalability, consistency, availability, and failure behavior. Owns theory and limits, not mechanisms.
+  - **Owns:** CAP/PACELC decisions, consistency models, scaling order (vertical/horizontal), redundancy, bottlenecks, availability, latency/throughput budgets, fault-tolerance requirements, SPOF register (non-auth), CQRS boundary, ADRs.
+  - **Does NOT own:** retry/queue/stream mechanics (IR), indexes/caches/replicas/partitions (DB), auth SPOF (SEC-06), requirement text (PM).
 
-| Step | Command | Role | Required Output |
-| :---: | :--- | :--- | :--- |
-| **1** | `/grill [idea]` | `PM` (`agents/productmanageragent.md`) | Interrogate requirements, find edge cases, cut 30% scope, define Acceptance Criteria. |
-| **2** | `/pitch [idea]` | `GR` + `PM` (`agents/growthagent.md`) | Crisp 3-minute value proposition & positioning. |
-| **3** | `/to-spec [context]` | `SD` + `DB` (`agents/systemsdesignagent.md`, `agents/dbaagent.md`) | Populate `docs/SPEC.md` (TRD, data model, auth/security boundaries, failure domains) + `docs/DECISIONS.md`. |
-| **4** | `/to-tickets [spec]` | `PM` + `SD` | Decompose `docs/SPEC.md` into atomic, ordered tickets in `docs/TICKETS.md` with feature-flag tags (`PM-17`). |
-| **5** | `/implement [ticket]` | `DB` `SEC` `UX` `IR` | Implement **one ticket at a time** and pass deterministic checks (typecheck, lint, tests, build). |
-| **6** | `/review [target]` | `SEC` + `SD` (`agents/securityagent.md`) | STRIDE security review, invariant verification, and acceptance-criteria audit. |
-| **7** | `/harden [target]` | `SEC` + `DB` | Adversarial audit: auth/RLS bypasses (`F-26`), `P0001` immutability, race conditions, server-side redaction (`SEC-14`), loopback CORS (`SEC-17`), and `Cache-Control` headers (`SEC-15`). |
-| **8** | `/research [topic]` | `RS` (`agents/researchagent.md`) | Primary-source verification & first-principles grounding. |
-| **—** | `/retro [session]` | `RS` + Meta | Log tacit lessons and failure boundaries (`breaks:`) into `docs/RETRO.md`. |
+3. **DB — DBA Agent (The Database)**
+  - **File:** `agents/dbaagent.md`
+  - **Role:** Schema, RLS, data integrity, and data-layer performance.
+  - **Owns:** schema invariants (business rules enforced in the DB), RLS policy authoring, indexing, read scaling (caching, read replicas, indexes), write scaling (batching, partitioning, sharding, async writes), migrations.
+  - **Does NOT own:** consistency/CQRS/shard decisions (SD), queue/retry mechanics (IR), adversarial RLS testing (SEC), logical schema plan (PM).
 
----
+4. **IR — Integration Agent (The Reliability Engineer)**
+  - **File:** `agents/integrationagent.md`
+  - **Role:** Async operations, real-time data, offline sync protocol, and fault-tolerance mechanisms.
+  - **Owns:** custom webhooks (delivery), WebSockets/SSE/long polling, message queues and worker pools, retries + backoff, idempotency, circuit breakers, self-healing, client outbox sync.
+  - **Does NOT own:** failure-domain decisions (SD), RPC/DDL/constraints (DB), signatures/secrets/queue security (SEC), sync badges (UX).
 
-## 3. Hard Invariants
+5. **UX — UI/UX Agent (The Frontend)**
+  - **File:** `agents/uiuxagent.md`
+  - **Role:** User-facing interaction, aesthetics, accessibility, perceived performance.
+  - **Owns:** dark mode toggle, mobile menu, sticky header, hover states, loading animations (skeleton/spinner/custom), expandable FAQ, confirmation modals, toast notifications, custom 404, scroll progress bar, copy-to-clipboard, sync/offline status surfaces, WCAG baseline.
+  - **Does NOT own:** sync state semantics (IR), search behavior and SEO (GR), data fetching/caching (DB), perf budgets (SD), auth rules (SEC).
 
-1. **Grill Before Building:** If `docs/SPEC.md` still contains `[TBD]` placeholders, **do not write application code**. Run `/grill` first, then `/to-spec`.
-2. **Gate Mode vs. Insight Mode:**
-   - **Gate Mode** (default on `/implement`, `/review`, `/harden`): Strictly block on missing verification, security flaws, or broken invariants. Output `GATE: FAIL <reason> — <required fix>`.
-   - **Insight Mode** (during `/grill`, `/pitch`, exploration): Offer concise, non-blocking suggestions and mark the simplest beginner-friendly option `(Recommended)`.
-3. **Deterministic Verification:** Never claim code works without running the project's actual build/typecheck/test commands and reporting the exact output.
-4. **Anti-Hallucination (`/research`):** If verified primary-source data is missing, halt and state:
-   `WARNING: I do not have verified data for this. Hallucination risk is high. Please provide a source.`
-5. **Safety:** Never commit secrets or `.env` files. Never run destructive commands (`rm -rf`, `git reset --hard`, `DROP TABLE`) without explicit user confirmation.
+6. **GR — Growth Agent (The Marketing)**
+  - **File:** `agents/growthagent.md`
+  - **Role:** SEO, user acquisition, and public-facing content integrity.
+  - **Owns:** newsletter signup, UTM tracking links, updated dates on public posts, full-site search (Cmd+K), SEO metadata, analytics events, public claims.
+  - **Does NOT own:** modal/toast/FAQ UI (UX), rate limiting and CSP (SEC), tables/indexes/RLS (DB), perf budgets (SD).
+
+7. **SEC — Security Agent (The Gatekeeper — Mandatory Final Gate)**
+  - **File:** `agents/securityagent.md`
+  - **Role:** Offensive and defensive security. Attacks what others build; sets trust rules for untrusted input.
+  - **Owns:** pentesting invariants, RLS bypass attempts, auth SPOF prevention, offline queue security, ingestion trust/anomaly policy, webhook authenticity, secrets, web hardening, abuse control.
+  - **Does NOT own:** writing RLS policies or constraints (DB), retry/queue mechanics (IR), non-auth SPOFs (SD-08), UI components (UX).
+
+8. **RS — Research Agent (The Epistemologist & Fact-Checker)**
+  - **File:** `agents/researchagent.md`
+  - **Role:** Epistemologist, primary-source verifier, and anti-hallucination gatekeeper. Ensures all knowledge, specifications, and code are grounded in verifiable, empirical evidence.
+  - **Owns:** fact verification, primary source attribution, epistemic boundary enforcement ("I do not know"), multi-source triangulation, and first-principles grounding (`RS-01`–`RS-03`).
+  - **Does NOT own:** implementation architecture (SD, DB), user-facing product scoping (PM, UX), policy and threat modeling (SEC).
+
+### Swarm Rules
+- Inherit the active Gemini Pro workspace model (do not override to Claude).
+- Built-in subagents (`browser`, `code-reviewer`, etc.) may only be used as tools under the active specialist, not as replacements.
