@@ -14,3 +14,8 @@ out/
 .DS_Store
 Thumbs.db
 *.log
+
+# AIOS runtime artifacts
+aios/out/
+aios/run_log.jsonl
+aios/proposed_change.md

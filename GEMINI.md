@@ -7,12 +7,14 @@ Durable engineering rules that complement `AGENTS.md` without duplicating specia
 Replace the placeholders below with real, verified scripts from this project's `package.json`, `Makefile`, or tooling config. **Never invent scripts, flags, or command outputs.**
 
 ```text
-install:   <replace with real install command>
-dev:       <replace with real dev command>
-typecheck: <replace with real typecheck command>
-lint:      <replace with real lint command>
-test:      <replace with real test command>
-build:     <replace with real production build command>
+install:      none (zero-dependency Node.js >= 20 template)
+team:dry-run: npm run team:dry-run -- --topic "Your topic"
+team:run:     npm run team:run -- --topic "Your topic"
+team:review:  npm run team:review
+test:         npm test
+typecheck:    N/A (replace when adding TypeScript to a derived project)
+lint:         N/A (replace when adding a linter to a derived project)
+build:        N/A (replace when adding a build step to a derived project)
 ```
 
 ## 2. Code & Architecture Discipline

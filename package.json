@@ -1,0 +1,16 @@
+{
+  "name": "build-path-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable Build_path project template with BN-00 specialist governance and runnable AIOS agent team.",
+  "scripts": {
+    "team:run": "node aios/run_team.mjs",
+    "team:dry-run": "node aios/run_team.mjs --dry-run",
+    "team:review": "node aios/weekly_review.mjs",
+    "test": "node --test aios/test_team.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
