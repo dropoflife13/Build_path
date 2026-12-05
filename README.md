@@ -37,28 +37,29 @@ git add .
 git commit -m "chore: initialize from Build_path"
 ```
 
-### 2. Open in your AI IDE
-Open the folder in **Antigravity** (recommended), **Claude Code**, or **Cursor**.
-- Antigravity automatically reads `AGENTS.md` and `.agents/skills/grill-first-onboarding/SKILL.md`.
-- Claude Code / Cursor automatically reads `CLAUDE.md` (which points directly to `AGENTS.md`).
+### 2. Open in Antigravity
+Open this folder in **Antigravity**.
+- Antigravity reads `AGENTS.md`, `GEMINI.md`, `.agents/agents/`, and `.agents/skills/` automatically.
 
-### 3. Follow `START-HERE.md`
-Open **[START-HERE.md](START-HERE.md)** and start at **Step 1 (`/grill`)**.
+### 3. Start Building or Run the AIOS Team
+- For a new project, open [`docs/GOLDEN-PATH.md`](docs/GOLDEN-PATH.md) and start at Step 1 (`/grill`).
+- To run the local multi-agent team right away, run `npm test` and `npm run team:dry-run -- --topic "Your topic"` (see [`aios/README.md`](aios/README.md)).
 
 ---
 
 ## What's Inside
 
-| File | Purpose |
+| Path | Purpose |
 | :--- | :--- |
-| [`START-HERE.md`](START-HERE.md) | Step-by-step Day 1 walkthrough for beginners |
-| [`AGENTS.md`](AGENTS.md) | Workspace constitution & Golden Path command router for AI agents |
-| [`CLAUDE.md`](CLAUDE.md) | Compatibility bridge for Claude Code and Cursor |
-| [`.agents/skills/grill-first-onboarding/SKILL.md`](.agents/skills/grill-first-onboarding/SKILL.md) | Antigravity skill that guides beginners through `/grill` -> `/to-spec` -> `/to-tickets` |
-| [`docs/GOLDEN-PATH.md`](docs/GOLDEN-PATH.md) | Full reference & copy-pasteable prompts for all 8 commands + `/retro` |
-| [`docs/GRILL-PROMPT.md`](docs/GRILL-PROMPT.md) | Quick copy-paste `/grill` starter prompt |
-| [`docs/SPEC.md`](docs/SPEC.md) | Technical Requirements Document (TRD) populated by `/to-spec` |
+| [`AGENTS.md`](AGENTS.md) | Workspace constitution and `BN-00` 8-specialist registry |
+| [`GEMINI.md`](GEMINI.md) | Execution, verification, and handoff engineering rules |
+| [`.agents/agents/`](.agents/agents/) | Canonical `BN-00` 8-specialist definitions and Antigravity Main Agent dropdown entries |
+| [`.agents/skills/`](.agents/skills/) | Workspace skills (`grill-first-onboarding` and `release-check`) |
+| [`aios/`](aios/README.md) | Runnable 5-agent graph runner, prompts, memory, and automated tests |
+| [`package.json`](package.json) | Verified zero-dependency npm scripts (`team:run`, `team:dry-run`, `team:review`, `test`) |
+| [`.env.example`](.env.example) | Template environment file for optional live Gemini API runs |
+| [`docs/GOLDEN-PATH.md`](docs/GOLDEN-PATH.md) | Reference prompts for all 8 Golden Path commands and `/retro` |
+| [`docs/SPEC.md`](docs/SPEC.md) | Technical Requirements Document populated by `/to-spec` |
 | [`docs/TICKETS.md`](docs/TICKETS.md) | Atomic implementation tickets populated by `/to-tickets` |
-| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Lightweight ADR log so the AI never undoes earlier choices |
-| [`docs/RETRO.md`](docs/RETRO.md) | Post-session lessons & failure boundaries (`breaks:`) populated by `/retro` |
-| [`docs/CHECKLIST.md`](docs/CHECKLIST.md) | Pre-flight & per-ticket verification checklist |
+| [`docs/DECISIONS.md`](docs/DECISIONS.md) | Architecture Decision Record log |
+| [`docs/RETRO.md`](docs/RETRO.md) | Post-session lessons and failure boundaries populated by `/retro` |
